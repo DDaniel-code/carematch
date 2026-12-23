@@ -68,6 +68,15 @@ documented facility is impactful but often not actionable: it may be too far or 
 balances the two: credible evidence within the nearest reachable radius, with options for urgency, cost and price. (A separate statistical model, below,
 only suggests which facilities planners should phone to verify; it never changes what a patient is shown.)
 
+## System architecture
+
+![CareMatch system architecture: three sources, an in-memory index, the ranking and planner logic, and the pages they feed](docs/architecture.svg)
+
+Three sources are loaded into one in-memory index. On the patient path the evidence is graded, facilities are ranked
+by distance band and every quote is reviewed before the Find care app shows it. The planner path reads the same index,
+but its pages show snapshots committed under `analysis/` (dashed). The survey data and the lead model stay on the
+planner side and never reach the patient ranking.
+
 ## The app
 
 <table>
