@@ -2,6 +2,19 @@
 
 **Find the right care in India, and know why to trust the answer.**
 
+**[Watch the demo (2.5 min)](https://drive.google.com/file/d/10Rhk7EOS42YudWVIZFz0DcujLDztApqp/view)** · CMU × Databricks Datathon, Fall 2026
+
+- **Every suggestion quotes its evidence.** On the golden set, 249 of 249 quotes are found word for
+  word in the facility record.
+- **Rules, not an LLM.** The patient ranking trains no model and uses no LLM to score or explain:
+  the rules fit on one page, give the same answer every time, and cannot invent a citation.
+- **Near and credible, not just near.** It takes the nearest distance band (25 / 75 / 150 / 300 km)
+  that contains any credible facility; inside it, stronger evidence first.
+- **It says when it does not know.** When the records do not support a recommendation, CareMatch
+  says so instead of padding the list.
+
+![CareMatch on one page: a service and a place, post office PIN codes and facility records go in; rules grade the evidence, rank by distance band and check every quote before the Find care app shows up to three facilities; for planners, a lead model and access gaps feed the planner pages](docs/overview.svg)
+
 A community health worker has a patient who needs dialysis, an emergency caesarean or a newborn ICU. CareMatch takes a
 **service** and a **place** (city, district, 6-digit PIN code or coordinates) and returns up to three facilities from the
 Virtue Foundation dataset of 10,088 Indian facilities. Every suggestion quotes the facility text it rests on, says how
@@ -69,6 +82,8 @@ balances the two: credible evidence within the nearest reachable radius, with op
 only suggests which facilities planners should phone to verify; it never changes what a patient is shown.)
 
 ## System architecture
+
+The drawing at the top is the short version; this one shows every part.
 
 ![CareMatch system architecture: three sources, an in-memory index, the ranking and planner logic, and the pages they feed](docs/architecture.svg)
 
